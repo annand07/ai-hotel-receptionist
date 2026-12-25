@@ -1,31 +1,43 @@
-# 🏨 Aarohi — AI Hotel Receptionist (Full Project)
+# Aarohi — AI Hotel Receptionist
 
-Ek complete, real-time **AI Hotel Receptionist** system jo bilkul insaan ki tarah Hinglish / Hindi / English call pe baat karta hai aur **A-to-Z kaam** khud database mein execute karta hai:
-
-- ✅ **Room Availability & Rates** (GST calculation ke saath)
-- ✅ **Room Booking** (real SQLite database + Booking ID `GH-2026-XXXX`)
-- ✅ **Booking Lookup, Modify & Cancel** (cancellation policy / refund note ke saath)
-- ✅ **In-Room Requests** (*"Room 204 mein 2 bottle paani bhej do"*, chai, khana, extra towel, room cleaning, AC repair, wake-up call) — Hinglish aliases (`paani`, `botel`, `tauliya`, `safai`) automatic match!
-- ✅ **Live Room Bill Check** (room tariff + GST + room service orders)
-- ✅ **Human Manager Transfer Alert** (complaint/emergency pe instant dashboard & Telegram alert)
-- ✅ **LiveKit Cloud `+1` Phone Worker** (`backend/livekit_worker.py` + `start_livekit.bat`) — includes Windows `soxr` FFT pre-warm, instant pickup, and non-blocking async tool execution
-- ✅ **100% Free In-Room QR Intercom + PWA** (`/room/204`) — installable mobile app with realistic ringback tone (*"Tring... Tring..."*), Mute button, and 24kHz HD audio
-- ✅ **Emotion-Aware Human Voice** — Gemini Live API with `enable_affective_dialog=True`, tuned natural pause detection, and warm Indian Hinglish persona
-- ✅ **Real Phone Call Ready** — **LiveKit (`+1` / Indian SIP)**, **Plivo**, **Twilio**, and **Exotel AgentStream (`?sample-rate=16000`)** webhooks & bidirectional audio bridges built-in!
-- ✅ **Live Staff Dashboard** (`/dashboard`) — chime alert, room grid, bookings, service queue, call logs & transcripts, menu manager, QR generator, and browser-based settings page.
+A full-stack, real-time **AI Hotel Receptionist** powered by the **Google Gemini Live API** and **LiveKit Cloud**. It speaks naturally in English, Hindi, or Hinglish over live voice calls and executes real hotel operations directly against a SQLite database.
 
 ---
 
-## ⚡ Quick Start (Windows)
+## Features
 
-### 1. Double-Click Launch (Sabse Easy)
-Bas **`start.bat`** pe double-click karo! Ye automatically:
-- Virtual environment banayega (`.venv`)
-- Dependencies install karega
-- `.env` file ready karegi
-- Server chalu karke browser mein `http://localhost:8000` khol dega.
+- **Real-Time Voice Receptionist (Native Speech-to-Speech)** — Uses Google Gemini Live API (`enable_affective_dialog`, tuned natural pause detection, barge-in/interruption support) so conversations feel natural and responsive.
+- **Room Availability & Tariff Quotes** — Checks date conflicts across room categories (`Standard`, `Deluxe`, `Family`, `Executive Suite`) and calculates nights + GST accurately.
+- **Room Booking, Lookup, Modify & Cancel** — Generates booking IDs (`GH-2026-XXXX`), handles date/room upgrades, enforces cancellation policies, and syncs live to the dashboard.
+- **In-Room Service & Housekeeping** — Handles requests such as *"Send 2 bottles of water to Room 204"*, tea, food orders, extra towels, room cleaning, AC repair, wake-up calls, and cab bookings (with English & Hinglish alias matching).
+- **Live Room Billing** — Combines room charges, GST, and chargeable room-service tickets into a single checkout bill.
+- **Human Escalation Alerts** — Logs urgent complaints or manager transfer requests immediately to the dashboard and optional Telegram alerts.
+- **Free In-Room QR Intercom (PWA)** — Printable SVG QR codes for every room (`/room/{room_no}`). Guests scan and call reception over Wi-Fi at zero telecom cost with realistic ringback audio, Mute control, and 24 kHz HD voice.
+- **Telephony Integrations** — Ready-to-use integrations for:
+  - **LiveKit Cloud** (`+1` US phone number or third-party Indian SIP trunks) via `backend/livekit_worker.py`
+  - **Twilio Voice** bidirectional media streams (`/api/telephony/twilio/voice`, `/api/telephony/twilio/ws`)
+  - **Plivo** bidirectional audio streams (`/api/telephony/plivo/answer`, `/api/telephony/plivo/ws`)
+  - **Exotel AgentStream** with `?sample-rate=16000` HD audio and 320-byte chunk alignment (`/api/telephony/exotel/ws`)
+- **Live Operations Dashboard** (`/dashboard`) — Real-time WebSocket updates, audio chime alerts, room status grid, booking manager, service queue, call transcripts, menu CRUD, QR code generator, and browser-based settings.
+- **Free Telegram Staff Alerts (Optional)** — Sends instant Telegram notifications for new bookings, cancellations, service tickets, and escalations.
 
-### 2. Manual Launch (Terminal se)
+---
+
+## Tech Stack
+
+- **Backend:** Python 3.12+, FastAPI, Uvicorn, WebSockets, SQLite (WAL mode)
+- **Voice AI:** Google Gemini Live API (`google-genai`), LiveKit Agents (`livekit-agents[google]`)
+- **Frontend:** Vanilla HTML, CSS, JavaScript (zero build step, PWA-ready with Web Audio PCM16 streaming)
+- **Notifications & Utilities:** Telegram Bot API (`httpx`), SVG QR codes (`qrcode`)
+
+---
+
+## Quick Start (Windows)
+
+### Option 1 — One-Click Launcher
+Double-click **`start.bat`**. It automatically creates `.venv`, installs dependencies, copies `.env.example` to `.env` if missing, starts the FastAPI server, and opens `http://localhost:8000`.
+
+### Option 2 — Manual Setup
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
@@ -34,80 +46,106 @@ copy .env.example .env
 python run.py
 ```
 
-Open:
+Open in your browser:
 - **Live Call Desk:** `http://localhost:8000/`
-- **Staff Dashboard:** `http://localhost:8000/dashboard`
+- **Staff Operations Dashboard:** `http://localhost:8000/dashboard`
 - **Sample In-Room QR Intercom:** `http://localhost:8000/room/204`
+- **API Documentation (Swagger):** `http://localhost:8000/docs`
 
 ---
 
-## 🎙️ Human-Like FREE Voice Setup (5 Minute)
+## Configure Free Gemini Live Voice
 
-1. [Google AI Studio](https://aistudio.google.com/apikey) par jao aur apni **FREE Gemini API Key** banao.
-2. Dashboard kholo → **`Settings & Phone`** tab (`http://localhost:8000/dashboard#settings`).
-3. **Google Gemini API Key** paste karke **Save Settings** dabao.
-4. Voice choose karo: `Aoede` (warm female), `Kore` (clear female), `Leda` (soft female), `Puck` (friendly male), ya `Charon` (calm male).
-5. Live Call Desk pe jao → **Start Voice Call** dabao aur mic se Hinglish mein baat karo!
+1. Create a free API key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Open **Dashboard → Settings & Phone** (`http://localhost:8000/dashboard#settings`).
+3. Paste your **Google Gemini API Key**, select a voice (`Aoede`, `Kore`, `Leda`, `Zephyr`, `Puck`, `Charon`, or `Orus`), and click **Save Settings**.
+4. Return to the **Live Call Desk** and click **Start Voice Call**.
 
-> **Note:** Key set kiye bina bhi demo text mode aur saare dashboard features (booking, cancel, room service, QR codes) chalenge. Ultra-human real-time voice aur full AI tool calling ke liye free Gemini key zaroori hai.
-
----
-
-## 📲 Free Telegram Staff Alerts (Optional)
-
-Jab bhi koi room book kare, cancel kare, ya *"2 bottle paani"* mangwaye, housekeeping/reception staff ke phone pe **turant free Telegram message** aa jayega:
-1. Telegram pe `@BotFather` search karke `/newbot` bhejo aur **Bot Token** copy karo.
-2. Bot ko apne group/chat mein add karo aur apna **Chat ID** nikalo (`@userinfobot` ya `getUpdates` se).
-3. Dashboard → `Settings & Phone` mein dono paste karke **Send Test Alert** dabao!
+> Even without a Gemini API key, the dashboard, REST APIs, QR codes, and a built-in demo chat fallback work out of the box.
 
 ---
 
-## 📞 Asli Mobile / Landline Phone Number Kaise Connect Karein?
+## Phone Calling Setup
 
-Is project mein **Plivo**, **Twilio**, aur **Exotel** teeno ke real-time audio bridges ready hain:
-1. Apne local server ko HTTPS URL dene ke liye free [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) chalao:
+### A. Free Mobile / Room Intercom Calls (HTTPS via Cloudflare Tunnel)
+Mobile browsers require HTTPS for microphone access:
+```powershell
+cloudflared tunnel --url http://localhost:8000
+```
+Open the generated `https://xxxx.trycloudflare.com/room/204` link on your phone (use **Add to Home screen** to install it as a standalone reception app).
+
+### B. LiveKit Cloud (`+1` Phone Number or Indian SIP Trunk)
+1. Install the optional LiveKit plugin:
    ```powershell
-   cloudflared tunnel --url http://localhost:8000
+   pip install "livekit-agents[google]"
    ```
-2. Jo `https://xxxx.trycloudflare.com` URL mile, usse Dashboard → `Settings & Phone` → **Public Base URL** mein save karo.
-3. Webhook URL copy karke apne provider dashboard mein paste karo:
-   - **Plivo (India ke liye best, ₹1,000 free trial):** `<URL>/api/telephony/plivo/answer`
-   - **Twilio (30-day free trial):** `<URL>/api/telephony/twilio/voice`
-   - **Exotel AgentStream (India virtual numbers):** `wss://<host>/api/telephony/exotel/ws`
+2. Create a project on [LiveKit Cloud](https://cloud.livekit.io/), copy `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET`, and save them in **Dashboard → Settings & Phone** (or `.env`).
+3. In **LiveKit Cloud → Telephony → Dispatch Rules**, create an **Individual** inbound rule (`room_prefix`: `call-`) dispatching to agent name **`aarohi-receptionist`**.
+4. Start the worker by double-clicking **`start_livekit.bat`** (or running `python -m backend.livekit_worker start`).
+
+*Note: `backend/livekit_worker.py` includes single-threaded `soxr` FFT pre-warming to avoid the Windows `LSX_FFT_BR == NULL` assertion crash, disables background OpenTelemetry export to reduce audio jitter, and runs tool calls asynchronously.*
+
+### C. Twilio / Plivo / Exotel Webhooks
+Set your public HTTPS URL (Cloudflare Tunnel or ngrok) under **Dashboard → Settings & Phone → Public Base URL**, then configure:
+- **Plivo Answer URL (`POST`):** `https://<your-url>/api/telephony/plivo/answer`
+- **Twilio Voice Webhook (`POST`):** `https://<your-url>/api/telephony/twilio/voice`
+- **Exotel AgentStream WebSocket:** `wss://<your-host>/api/telephony/exotel/ws?sample-rate=16000`
 
 ---
 
-## 🧪 Run Automated Tests
+## Free Telegram Staff Alerts (Optional)
+
+1. Message `@BotFather` on Telegram, run `/newbot`, and copy the **Bot Token**.
+2. Add the bot to your staff group or chat and retrieve the **Chat ID**.
+3. Save both in **Dashboard → Settings & Phone** and click **Send Test Alert**.
+
+---
+
+## Run Tests
 
 ```powershell
 pytest -v
 ```
 
+The test suite verifies hotel info and availability, full booking/lookup/modify/cancel flows, room-service alias matching and billing, invalid room rejection, pure-Python G.711 µ-law codec & resampling, SVG QR generation, and FastAPI endpoints.
+
 ---
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 ai-hotel-receptionist/
 ├── backend/
-│   ├── config.py          # Settings & env management
-│   ├── database.py        # SQLite WAL schema, seed data, dashboard stats
-│   ├── tools.py           # A-to-Z hotel tools + Gemini function declarations
-│   ├── notifier.py        # WebSocket broadcast hub + free Telegram alerts
-│   ├── voice_agent.py     # Gemini Live native audio session + chat fallback
-│   ├── telephony.py       # Plivo, Twilio & Exotel bridges (pure-Python µ-law codec)
-│   ├── qr_utils.py        # SVG QR code generator for free room intercom
-│   └── main.py            # FastAPI server, REST APIs, WebSockets
+│   ├── config.py           # Environment & runtime settings management
+│   ├── database.py         # SQLite WAL schema, seed data & KPI queries
+│   ├── tools.py            # Hotel operations & Gemini function declarations
+│   ├── notifier.py         # WebSocket dashboard broadcaster & Telegram alerts
+│   ├── voice_agent.py      # Gemini Live audio session & REST chat fallback
+│   ├── livekit_worker.py   # LiveKit Cloud telephony worker (+1 / SIP trunks)
+│   ├── telephony.py        # Twilio, Plivo & Exotel webhook/media-stream bridges
+│   ├── qr_utils.py         # SVG QR code generator for in-room intercom
+│   └── main.py             # FastAPI app, REST APIs & WebSockets
 ├── static/
-│   ├── index.html         # Live Call Desk UI
-│   ├── dashboard.html     # Full Staff Operations Dashboard
-│   ├── room.html          # Mobile-first In-Room QR Intercom
-│   ├── css/style.css      # Hospitality dark-gold responsive theme
-│   └── js/                # app.js, desk.js, dashboard.js, room.js
+│   ├── index.html          # Live Call Desk UI
+│   ├── dashboard.html      # Staff Operations Dashboard
+│   ├── room.html           # Mobile-first In-Room QR Intercom (PWA)
+│   ├── manifest.json       # PWA manifest
+│   ├── icon.svg            # PWA icon
+│   ├── css/style.css       # Responsive dark-gold hospitality theme
+│   └── js/                 # app.js, desk.js, dashboard.js, room.js
 ├── tests/
 │   └── test_hotel_system.py
-├── run.py
-├── start.bat
+├── voice_agent/            # Standalone experimental voice agent folder
+├── run.py                  # FastAPI server entry point
+├── start.bat               # Windows launcher (web server)
+├── start_livekit.bat       # Windows launcher (LiveKit phone worker)
 ├── requirements.txt
 └── .env.example
 ```
+
+---
+
+## Security Notes
+
+- Never commit `.env`, `data/` (`hotel.db`), or API secrets to Git. Both are excluded in `.gitignore`.
+- Secret tokens are masked when returned by `/api/settings`.

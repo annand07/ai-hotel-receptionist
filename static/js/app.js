@@ -163,7 +163,7 @@ window.HotelApp = (() => {
       };
 
       this.ws.onerror = () => {
-        this.onEvent({ type: "error", message: "WebSocket connection error hua." });
+        this.onEvent({ type: "error", message: "WebSocket connection error occurred." });
       };
 
       this.ws.onclose = () => {

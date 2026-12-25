@@ -101,7 +101,7 @@
             <option value="concierge">Concierge / Cab</option>
           </select>
         </div>
-        <div><label class="field-label">Request (e.g. '2 bottle paani' ya 'Extra towel')</label><input class="input" name="desc" required /></div>
+        <div><label class="field-label">Request (e.g. '2 water bottles' or 'Extra towel')</label><input class="input" name="desc" required /></div>
         <div><label class="field-label">Notes</label><input class="input" name="notes" /></div>
         <button class="btn btn-gold" type="submit">Create Ticket</button>
       </form>`
@@ -374,7 +374,7 @@
     const { escalations } = await api("/api/escalations");
     const body = document.getElementById("escalationsBody");
     if (!escalations.length) {
-      body.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No human escalations! AI sab handle kar rahi hai.</td></tr>`;
+      body.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">No human escalations. The AI receptionist is handling everything.</td></tr>`;
       return;
     }
     body.innerHTML = escalations
@@ -442,7 +442,7 @@
           <div><label class="field-label">Price (₹, 0 = Free)</label><input class="input" name="price" type="number" value="0" /></div>
           <div><label class="field-label">Unit</label><input class="input" name="unit" value="item" /></div>
         </div>
-        <div><label class="field-label">Hinglish Aliases (comma separated)</label><input class="input" name="aliases" placeholder="paani,pani,bottle,botel" /></div>
+        <div><label class="field-label">Aliases (comma separated, English or Hinglish)</label><input class="input" name="aliases" placeholder="water,bottle,paani,mineral water" /></div>
         <div><label class="field-label">Description</label><input class="input" name="description" /></div>
         <button class="btn btn-gold" type="submit">Add Item</button>
       </form>`
@@ -524,7 +524,7 @@
       : "Not set yet — get free key from aistudio.google.com/apikey";
     document.getElementById("tgHint").textContent = settings.telegram_bot_token_set
       ? `Saved: ${settings.telegram_bot_token_masked}`
-      : "Optional — blank chhod sakte ho";
+      : "Optional — leave blank if not using Telegram";
     const lkHint = document.getElementById("lkSecretHint");
     if (lkHint) {
       lkHint.textContent = settings.livekit_api_secret_set

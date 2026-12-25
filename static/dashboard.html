@@ -44,7 +44,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Room Service, Housekeeping & Maintenance Queue</h2>
-            <div class="card-sub">Paani, chai, food, towel, safai, aur repairs live update hote hain</div>
+            <div class="card-sub">Water, tea, food, towels, housekeeping, and maintenance tickets update live</div>
           </div>
           <div style="display:flex; gap:8px;">
             <select id="serviceFilter" style="width:150px;">
@@ -73,10 +73,10 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Room Bookings & Cancellations</h2>
-            <div class="card-sub">Check-in, check-out, bill dekhein ya booking cancel karein</div>
+            <div class="card-sub">Manage check-ins, check-outs, bills, and cancellations</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input class="input" id="bookingSearch" placeholder="Search ID, naam, phone, room..." style="width:230px;" />
+            <input class="input" id="bookingSearch" placeholder="Search ID, name, phone, room..." style="width:230px;" />
             <button class="btn btn-gold btn-sm" id="btnNewBooking">+ New Booking</button>
           </div>
         </div>
@@ -97,7 +97,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Live Room Inventory</h2>
-            <div class="card-sub">Status change karein ya naya room add karein</div>
+            <div class="card-sub">Update room status or add a new room</div>
           </div>
           <button class="btn btn-gold btn-sm" id="btnNewRoom">+ Add Room</button>
         </div>
@@ -111,7 +111,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Call Logs & Transcripts</h2>
-            <div class="card-sub">Har call ki recording transcript aur AI ne jo actions liye</div>
+            <div class="card-sub">Call transcripts and automated actions taken by the AI</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -131,7 +131,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Human Transfer / Manager Alerts</h2>
-            <div class="card-sub">Emergency ya complaint alerts jinhe AI ne human staff ko forward kiya</div>
+            <div class="card-sub">Urgent complaints or emergencies escalated to human staff</div>
           </div>
         </div>
         <div class="table-wrap">
@@ -151,7 +151,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Room Service & Housekeeping Menu</h2>
-            <div class="card-sub">AI Hinglish aliases (paani, botel, chai, tauliya) se items match karta hai</div>
+            <div class="card-sub">AI matches items using English and Hinglish aliases (e.g., water, bottle, chai, towel)</div>
           </div>
           <button class="btn btn-gold btn-sm" id="btnNewMenu">+ Add Item</button>
         </div>
@@ -172,7 +172,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">100% Free In-Room QR Intercom Codes</h2>
-            <div class="card-sub">Har room mein print karke lagayein — guest scan karke FREE mein AI Receptionist se call karega!</div>
+            <div class="card-sub">Print and place in every room — guests scan to call the AI receptionist for free over Wi-Fi</div>
           </div>
           <button class="btn btn-gold btn-sm no-print" onclick="window.print()">🖨️ Print All QR Cards</button>
         </div>
@@ -260,7 +260,7 @@
             <textarea class="input" id="set_cancellation_policy" rows="2"></textarea>
           </div>
           <div style="margin-top:12px;">
-            <label class="field-label">Extra Hotel Info (AI ye sab calls pe batayega)</label>
+            <label class="field-label">Extra Hotel Info (shared with callers during live calls)</label>
             <textarea class="input" id="set_custom_instructions" rows="2"></textarea>
           </div>
 
@@ -313,7 +313,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Real Phone Number Webhooks (Plivo / Twilio / Exotel)</h2>
-              <div class="card-sub">Trial credits se asli mobile/landline number connect karein (Cloudflare Tunnel ya ngrok URL lagakar)</div>
+              <div class="card-sub">Connect a real mobile/landline number using your public HTTPS tunnel URL</div>
             </div>
           </div>
           <div style="display:grid; gap:12px;">

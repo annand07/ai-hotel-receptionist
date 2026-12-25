@@ -146,7 +146,7 @@
       const feed = document.getElementById("liveQueueFeed");
       const active = (services || []).filter((s) => s.status !== "cancelled").slice(0, 6);
       if (!active.length) {
-        feed.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Koi service request nahi hai abhi.</div>`;
+        feed.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">No service requests yet.</div>`;
         return;
       }
       feed.innerHTML = active
@@ -255,7 +255,7 @@
     try {
       await voiceClient.start();
     } catch (err) {
-      toast(err.message || "Microphone access denied ya server error.", "err", 5000);
+      toast(err.message || "Microphone access denied or server error.", "err", 5000);
       appendToolChip(`⚠️ ${err.message}`, "err");
       setCallUi("idle");
       voiceClient = null;
@@ -320,7 +320,7 @@
   document.getElementById("btnClearChat").addEventListener("click", () => {
     chatHistory = [];
     transcriptBox.innerHTML = "";
-    appendMsg("receptionist", "Transcript clear ho gaya. Bataiye, kya madad karun?");
+    appendMsg("receptionist", "Transcript cleared. How may I help you?");
   });
 
   connectDashboardWs((msg) => {

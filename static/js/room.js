@@ -92,7 +92,7 @@
     try {
       await voiceClient.start();
     } catch (err) {
-      toast(err.message || "Mic permission allow karein", "err");
+      toast(err.message || "Please allow microphone permission.", "err");
       stopUi();
     }
   });
@@ -134,7 +134,7 @@
           }),
         });
         toast(`Order sent! Ticket ${res.ticket.ticket_no}`);
-        addMsg("receptionist", `Ji bilkul! Room ${roomNo} ke liye ${res.ticket.summary} note kar liya hai (Ticket ${res.ticket.ticket_no}). Lagbhag 10 minute mein pahunch jayega.`);
+        addMsg("receptionist", `Got it! Your request for ${res.ticket.summary} has been sent for Room ${roomNo} (Ticket ${res.ticket.ticket_no}). It should arrive in about 10 minutes.`);
       } catch (err) {
         toast(err.message, "err");
       }

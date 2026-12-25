@@ -28,7 +28,7 @@
 
   <main class="container">
     <div class="banner hidden" id="keyBanner">
-      <span>⚠️ <strong>GEMINI_API_KEY</strong> abhi set nahi hai — Live Voice ke liye apni FREE Google AI Studio key add karein. Abhi demo text mode chal raha hai.</span>
+      <span>⚠️ <strong>GEMINI_API_KEY</strong> is not configured yet — add your free Google AI Studio key for live voice calling. Demo text mode is active.</span>
       <a class="btn btn-gold btn-sm" href="/dashboard#settings">Add Free Key →</a>
     </div>
 
@@ -66,7 +66,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Live Voice Call Console</h2>
-            <div class="card-sub">Mic se Hinglish mein baat karein — bilkul asli call ki tarah</div>
+            <div class="card-sub">Speak naturally with your microphone — just like a real phone call</div>
           </div>
         </div>
 
@@ -76,7 +76,7 @@
         </div>
 
         <div id="roomPickerWrap" style="display:none; margin-bottom: 10px;">
-          <label class="field-label" for="roomSelect">Kaunse room se call aa rahi hai?</label>
+          <label class="field-label" for="roomSelect">Which room is calling?</label>
           <select id="roomSelect"></select>
         </div>
 
@@ -108,7 +108,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Live Transcript & AI Actions</h2>
-              <div class="card-sub">Boliye ya neeche type karke booking / cancellation / water order test karein</div>
+              <div class="card-sub">Speak or type below to test booking, cancellation, or room-service orders</div>
             </div>
             <button class="btn btn-sm" id="btnClearChat" type="button">Clear</button>
           </div>
@@ -116,21 +116,21 @@
           <div class="transcript-box" id="transcriptBox">
             <div class="msg receptionist">
               <div class="msg-role">Aarohi • Reception</div>
-              Namaste! Grand Horizon Hotel mein aapka swagat hai. Bataiye, room book karna hai, booking cancel karni hai, ya room mein kuch bhijwana hai?
+              Welcome to Grand Horizon Hotel! How may I help you today — room booking, cancellation, or in-room service?
             </div>
           </div>
 
           <div class="quick-prompts">
-            <button class="chip-btn" data-prompt="Room 204 mein 2 bottle paani bhej do">💧 2 bottle paani (Room 204)</button>
-            <button class="chip-btn" data-prompt="Kal ke liye 1 Deluxe room available hai?">🛏️ Room availability</button>
-            <button class="chip-btn" data-prompt="Room 302 mein 2 masala chai aur extra towel bhej do">☕ Chai + Towel (Room 302)</button>
-            <button class="chip-btn" data-prompt="Mera naam Vikas hai, phone 9876501234, aaj se kal tak Standard room book kar do">✅ Book room</button>
-            <button class="chip-btn" data-prompt="Menu aur prices batao">🍽️ Menu</button>
-            <button class="chip-btn" data-prompt="Mera Room 204 ka total bill kitna hua hai?">🧾 Check bill</button>
+            <button class="chip-btn" data-prompt="Please send 2 water bottles to Room 204">💧 2 Water Bottles (Room 204)</button>
+            <button class="chip-btn" data-prompt="Is a Deluxe room available for tomorrow?">🛏️ Room Availability</button>
+            <button class="chip-btn" data-prompt="Please send 2 masala chai and an extra towel to Room 302">☕ Chai + Towel (Room 302)</button>
+            <button class="chip-btn" data-prompt="Book a Standard room from today to tomorrow for Vikas, phone 9876501234">✅ Book Room</button>
+            <button class="chip-btn" data-prompt="Show me the menu and prices">🍽️ Menu</button>
+            <button class="chip-btn" data-prompt="What is the current total bill for Room 204?">🧾 Check Bill</button>
           </div>
 
           <form class="chat-bar" id="chatForm">
-            <input class="input" id="chatInput" type="text" placeholder="Type karein ya active call mein text bhejein... (e.g. 'Room 204 mein 2 bottle paani')" autocomplete="off" />
+            <input class="input" id="chatInput" type="text" placeholder="Type a message or send text during an active call (e.g. 'Send 2 water bottles to Room 204')" autocomplete="off" />
             <button class="btn btn-gold" type="submit" id="btnSend">Send</button>
           </form>
         </section>
@@ -139,7 +139,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Live Staff Queue (Real-time)</h2>
-              <div class="card-sub">Jaise hi call pe order ya booking hogi, yahan turant chime ke saath dikhega</div>
+              <div class="card-sub">New orders and bookings appear here live with an audio chime</div>
             </div>
             <a class="btn btn-sm" href="/dashboard#services">Open Full Queue →</a>
           </div>

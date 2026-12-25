@@ -30,8 +30,8 @@ DEFAULT_SETTINGS: dict[str, str] = {
     "wifi_password": "Welcome@2026",
     "gst_percent": "12",
     "cancellation_policy": (
-        "Check-in se 24 ghante pehle free cancellation hai. "
-        "24 ghante ke andar cancel karne par 1 raat ka charge lag sakta hai."
+        "Free cancellation up to 24 hours before check-in. "
+        "Cancellations within 24 hours may incur a 1-night charge."
     ),
     "receptionist_name": os.getenv("RECEPTIONIST_NAME", "Aarohi"),
     "gemini_api_key": os.getenv("GEMINI_API_KEY", ""),
@@ -52,8 +52,8 @@ DEFAULT_SETTINGS: dict[str, str] = {
     "livekit_api_secret": os.getenv("LIVEKIT_API_SECRET", ""),
     "livekit_phone_number": os.getenv("LIVEKIT_PHONE_NUMBER", ""),
     "custom_instructions": (
-        "Hotel mein complimentary morning breakfast 7:30 AM se 10:30 AM tak milta hai. "
-        "Swimming pool 6 AM se 9 PM tak open hai. Parking free hai."
+        "Complimentary morning breakfast is served from 7:30 AM to 10:30 AM. "
+        "The swimming pool is open from 6:00 AM to 9:00 PM. Free guest parking is available."
     ),
 }
 
