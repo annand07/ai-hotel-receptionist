@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Room Intercom — AI Receptionist</title>
+  <meta name="theme-color" content="#0c0e13" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <main class="intercom-shell">
+    <div style="text-align:center; margin-bottom:18px;">
+      <div class="brand-logo" style="margin:0 auto 10px;">A</div>
+      <h1 style="margin:0; font-size:22px;" id="hotelTitle">Grand Horizon Hotel</h1>
+      <div style="color:var(--gold); font-size:14px; font-weight:600; margin-top:4px;" id="roomBadge">Room — • Free AI Intercom</div>
+    </div>
+
+    <section class="card">
+      <div class="call-stage">
+        <div class="orb-wrap" id="orbWrap">
+          <div class="orb-ring"></div>
+          <div class="orb-ring r2"></div>
+          <div class="orb">🛎️</div>
+        </div>
+        <div class="call-state" id="callState">Tap below to call Reception</div>
+        <div class="call-timer" id="callTimer">Free WiFi Call • 00:00</div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button class="btn btn-green" id="btnCall" type="button" style="flex:1;">📞 Call Aarohi</button>
+          <button class="btn" id="btnMute" type="button" disabled>🔇 Mute</button>
+          <button class="btn btn-danger" id="btnEnd" type="button" disabled>End</button>
+        </div>
+      </div>
+
+      <div class="quick-action-grid">
+        <button class="quick-tile" data-req="room_service" data-desc="2x Water Bottle (1L)" data-item="Water Bottle" data-qty="2">
+          💧 2 Bottle Paani
+          <span>Complimentary • 10 min</span>
+        </button>
+        <button class="quick-tile" data-req="housekeeping" data-desc="Extra Bath Towel" data-item="Extra Bath Towel" data-qty="1">
+          🧺 Extra Towel
+          <span>Fresh sanitized towel</span>
+        </button>
+        <button class="quick-tile" data-req="housekeeping" data-desc="Room Cleaning Service" data-item="Room Cleaning Service" data-qty="1">
+          🧹 Room Cleaning
+          <span>Housekeeping team</span>
+        </button>
+        <button class="quick-tile" data-req="room_service" data-desc="2x Masala Chai" data-item="Masala Chai" data-qty="2">
+          ☕ 2 Masala Chai
+          <span>₹60 / cup</span>
+        </button>
+      </div>
+
+      <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
+        <div class="field-label">Ya likh kar message bhejein:</div>
+        <form class="chat-bar" id="roomChatForm">
+          <input class="input" id="roomChatInput" placeholder="e.g. AC thanda nahi kar raha / Bill batao" />
+          <button class="btn btn-gold" type="submit">Send</button>
+        </form>
+        <div class="transcript-box" id="roomTranscript" style="height:210px; margin-top:10px;">
+          <div class="msg receptionist">
+            <div class="msg-role">Aarohi • Reception</div>
+            Namaste! Main aapke room se judi har madad ke liye yahan hoon. Boliye ya button tap karein!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="text-align:center; margin-top:16px; font-size:12.5px; color:var(--text-muted);">
+      <a href="/">← Back to Live Call Desk</a>
+    </div>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/room.js"></script>
+</body>
+</html>

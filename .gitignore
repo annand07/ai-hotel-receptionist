@@ -1,0 +1,36 @@
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local SQLite database (contains runtime API keys & guest call logs!)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Python virtual environment & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+
+# Build / packaging / nested duplicate folder
+*.zip
+/ai-hotel-receptionist/
+dist/
+build/
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarohi AI Receptionist — Live Call Desk</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">A</div>
+      <div>
+        <div class="brand-title" id="hotelNameTitle">Grand Horizon Hotel</div>
+        <div class="brand-sub" id="recSubtitle">Aarohi — Live AI Voice Receptionist</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="/" class="nav-link active">📞 Live Call Desk</a>
+      <a href="/dashboard" class="nav-link">🛎️ Staff Dashboard</a>
+      <a href="/room/204" class="nav-link">🏨 Sample Room QR (204)</a>
+    </nav>
+    <div class="status-pill" id="aiStatusPill">
+      <span class="dot amber" id="aiStatusDot"></span>
+      <span id="aiStatusText">Checking AI...</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner hidden" id="keyBanner">
+      <span>⚠️ <strong>GEMINI_API_KEY</strong> abhi set nahi hai — Live Voice ke liye apni FREE Google AI Studio key add karein. Abhi demo text mode chal raha hai.</span>
+      <a class="btn btn-gold btn-sm" href="/dashboard#settings">Add Free Key →</a>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Available Rooms</div>
+        <div class="kpi-value" id="kpiAvailable">—</div>
+        <div class="kpi-sub" id="kpiTotalRooms">of — rooms</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Bookings</div>
+        <div class="kpi-value" id="kpiBookings">—</div>
+        <div class="kpi-sub" id="kpiCheckins">— today check-ins</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Room Service</div>
+        <div class="kpi-value" id="kpiPending" style="color: var(--gold);">—</div>
+        <div class="kpi-sub">Water, Food, Housekeeping</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Human Escalations</div>
+        <div class="kpi-value" id="kpiEscalations">—</div>
+        <div class="kpi-sub">Need manager attention</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Projected Revenue</div>
+        <div class="kpi-value" id="kpiRevenue" style="color: var(--emerald);">—</div>
+        <div class="kpi-sub" id="kpiCalls">— calls handled</div>
+      </div>
+    </section>
+
+    <div class="desk-grid">
+      <!-- Left: Voice Call Console -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Live Voice Call Console</h2>
+            <div class="card-sub">Mic se Hinglish mein baat karein — bilkul asli call ki tarah</div>
+          </div>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeExternal" type="button">📱 New Guest Call</button>
+          <button class="mode-btn" id="modeIntercom" type="button">🏨 In-Room Intercom</button>
+        </div>
+
+        <div id="roomPickerWrap" style="display:none; margin-bottom: 10px;">
+          <label class="field-label" for="roomSelect">Kaunse room se call aa rahi hai?</label>
+          <select id="roomSelect"></select>
+        </div>
+
+        <div class="call-stage">
+          <div class="orb-wrap" id="orbWrap">
+            <div class="orb-ring"></div>
+            <div class="orb-ring r2"></div>
+            <div class="orb">📞</div>
+          </div>
+          <div class="call-state" id="callState">Ready to Answer</div>
+          <div class="call-timer" id="callTimer">00:00</div>
+
+          <div class="btn-row" style="margin-top: 18px;">
+            <button class="btn btn-green" id="btnStartCall" type="button">📞 Start Voice Call</button>
+            <button class="btn" id="btnMute" type="button" disabled>🔇 Mute</button>
+            <button class="btn btn-danger" id="btnHangup" type="button" disabled>End Call</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-muted);">
+          <div>✨ <strong>Voice:</strong> <span id="voiceInfo">—</span></div>
+          <div style="margin-top:4px;">🔌 <strong>Real Phone Calls:</strong> Plivo / Twilio / Exotel webhooks ready in <a href="/dashboard#settings">Settings</a>.</div>
+        </div>
+      </section>
+
+      <!-- Right: Live Transcript + Tool Actions + Live Feed -->
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Live Transcript & AI Actions</h2>
+              <div class="card-sub">Boliye ya neeche type karke booking / cancellation / water order test karein</div>
+            </div>
+            <button class="btn btn-sm" id="btnClearChat" type="button">Clear</button>
+          </div>
+
+          <div class="transcript-box" id="transcriptBox">
+            <div class="msg receptionist">
+              <div class="msg-role">Aarohi • Reception</div>
+              Namaste! Grand Horizon Hotel mein aapka swagat hai. Bataiye, room book karna hai, booking cancel karni hai, ya room mein kuch bhijwana hai?
+            </div>
+          </div>
+
+          <div class="quick-prompts">
+            <button class="chip-btn" data-prompt="Room 204 mein 2 bottle paani bhej do">💧 2 bottle paani (Room 204)</button>
+            <button class="chip-btn" data-prompt="Kal ke liye 1 Deluxe room available hai?">🛏️ Room availability</button>
+            <button class="chip-btn" data-prompt="Room 302 mein 2 masala chai aur extra towel bhej do">☕ Chai + Towel (Room 302)</button>
+            <button class="chip-btn" data-prompt="Mera naam Vikas hai, phone 9876501234, aaj se kal tak Standard room book kar do">✅ Book room</button>
+            <button class="chip-btn" data-prompt="Menu aur prices batao">🍽️ Menu</button>
+            <button class="chip-btn" data-prompt="Mera Room 204 ka total bill kitna hua hai?">🧾 Check bill</button>
+          </div>
+
+          <form class="chat-bar" id="chatForm">
+            <input class="input" id="chatInput" type="text" placeholder="Type karein ya active call mein text bhejein... (e.g. 'Room 204 mein 2 bottle paani')" autocomplete="off" />
+            <button class="btn btn-gold" type="submit" id="btnSend">Send</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Live Staff Queue (Real-time)</h2>
+              <div class="card-sub">Jaise hi call pe order ya booking hogi, yahan turant chime ke saath dikhega</div>
+            </div>
+            <a class="btn btn-sm" href="/dashboard#services">Open Full Queue →</a>
+          </div>
+          <div class="feed-list" id="liveQueueFeed">
+            <div style="color:var(--text-muted); font-size:13px;">Loading queue...</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/desk.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Grand Horizon Reception",
+  "short_name": "Reception",
+  "description": "Free HD AI Hotel Receptionist — Book rooms, cancel, order water & room service on call.",
+  "start_url": "/room/204",
+  "display": "standalone",
+  "background_color": "#0c0e13",
+  "theme_color": "#0c0e13",
+  "icons": [
+    {
+      "src": "/static/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

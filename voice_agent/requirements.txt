@@ -1,0 +1,5 @@
+pipecat-ai[deepgram,anthropic,elevenlabs,silero,websocket]
+fastapi
+uvicorn[standard]
+python-dotenv
+loguru
